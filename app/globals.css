@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --color-mint: #E4F9F5;
+  --color-lilac: #C79AFA;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-ink-secondary: #333333;
+  --color-ink-muted: #666666;
+  --color-nav: #0B0B0B;
+}
+
+:root {
+  --color-grid-line: rgba(0, 0, 0, 0.06);
+  --color-grid-line-strong: rgba(0, 0, 0, 0.12);
+  --color-grid-crosshair: rgba(0, 0, 0, 0.25);
+  --color-border: rgba(0, 0, 0, 0.2);
+
+  --text-hero: clamp(4rem, 10vw, 9rem);
+  --text-section: clamp(2rem, 5vw, 4rem);
+  --text-block-title: clamp(1rem, 2vw, 1.25rem);
+  --text-block-number: 12px;
+  --text-body: 14px;
+  --text-nav: 12px;
+  --text-caption: 10px;
+
+  --nav-height: 56px;
+  --grid-cell-size: 80px;
+  --grid-max-width: 1440px;
+  --grid-padding: clamp(24px, 4vw, 80px);
+
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  border-radius: 0 !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-mint);
+  color: #000;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #000;
+  color: #E4F9F5;
+}
+
+/* ===== RESPONSIVE: NAVBAR ===== */
+@media (max-width: 768px) {
+  .nav-links-desktop {
+    display: none !important;
+  }
+  .nav-cta-desktop {
+    display: none !important;
+  }
+  .nav-hamburger {
+    display: block !important;
+  }
+}
+
+/* ===== RESPONSIVE: SUB-BLOCK GRID ===== */
+@media (max-width: 768px) {
+  .sub-block-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .sub-block-grid > div {
+    border-right: none !important;
+    border-bottom: 1px solid #000;
+  }
+  .sub-block-grid > div:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ===== RESPONSIVE: FEATURE GRID ===== */
+@media (max-width: 1024px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 640px) {
+  .feature-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== RESPONSIVE: CTA BUTTONS ===== */
+@media (max-width: 640px) {
+  .cta-buttons {
+    flex-direction: column !important;
+  }
+}
+
+/* ===== RESPONSIVE: FOOTER LINKS ===== */
+@media (max-width: 640px) {
+  .footer-links {
+    gap: 24px !important;
+  }
+}
